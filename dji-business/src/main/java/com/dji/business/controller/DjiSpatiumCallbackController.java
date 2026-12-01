@@ -19,7 +19,7 @@ public class DjiSpatiumCallbackController {
 
     /**
      * 司空回调入口
-     * 注意：大疆回调有签名校验，下面我留了校验位置，你拿到正式secret之后补校验逻辑
+     * 注意：大疆回调有签名校验，下面留了校验位置，拿到正式secret之后补校验逻辑
      */
     @PostMapping("/callback")
     public String callback(@RequestBody DjiCallbackDTO callbackDTO) {
@@ -27,6 +27,7 @@ public class DjiSpatiumCallbackController {
         // 这里先预留，本地调试可以先注释校验
         // boolean verify = DjiCallbackSignUtil.verify(headers, body, properties.getCallbackSecret());
         // if (!verify) return "fail";
+
 
         // 只处理媒体上传消息（拍照、截图，AI分析数据源）
         if (DjiSpatiumConstant.CALLBACK_TYPE_MEDIA_UPLOAD.equals(callbackDTO.getMsgType())) {
